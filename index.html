@@ -28,6 +28,19 @@ nav .links a:hover{color:#fff}
 
 .hero{padding:110px 0 80px}
 .prompt{font-size:14px;color:var(--dim)}
+.who{display:flex;align-items:center;gap:16px}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:#111}
+.avatar-fb{width:76px;height:76px;border-radius:50%;border:1px solid var(--line2);display:none;place-items:center;font-weight:800;font-size:24px}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);padding:20px}
+.modal.open{display:grid}
+.box{width:100%;max-width:420px;background:#0c0c0c;border:1px solid var(--line2);border-radius:20px;padding:28px;position:relative}
+.box h3{font-size:22px;letter-spacing:-.02em}
+.box p{margin-top:6px;color:var(--mute);font-size:15px}
+.mail{margin-top:20px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;font-size:16px;word-break:break-all}
+.box .cta{margin-top:16px}
+.x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
+button.btn.primary{background:#fff;color:#000}
 .prompt b{color:#cfcfcf;font-weight:500}
 h1{margin-top:22px;font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
 h1 span{color:var(--dim)}
@@ -125,18 +138,18 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;display:flex;justify-
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <div class="prompt mono">&gt; <b>whoami</b></div>
+  <div class="who"><img class="avatar" src="photo.jpg" alt="Kristóf Rádi" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="avatar-fb">KR</div><div class="prompt mono">&gt; <b>whoami</b></div></div>
   <h1>I build products<br>from scratch. <span>And the AI<br>agents that run them.</span></h1>
   <p class="intro">I'm Kristóf, a <b>full-stack engineer</b> and founder from Budapest. Full-Stack Engineer at <b>Lumina Markets</b> by day, building my own products the rest of the time. Any stack the job needs, always on the newest tools, and usually 100+ Chrome tabs open.</p>
   <div class="cta">
     <a class="btn primary" href="https://www.linkedin.com/in/radi-kristof" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/radikris" target="_blank" rel="noopener"><img src="logos/github.svg" alt="">GitHub</a>
-    <a class="btn" href="mailto:radi.kristof@gmail.com">radi.kristof@gmail.com</a>
+    <button class="btn" data-mail>Email me</button>
   </div>
   <div class="facts">
     <div class="fact"><b>6+ yrs</b><span>shipping to production</span></div>
-    <div class="fact"><b>6</b><span>products I built and launched</span></div>
-    <div class="fact"><b>100s</b><span>documents a day read by my agents</span></div>
+    <div class="fact"><b>6</b><span>products launched, plus a handful I killed along the way</span></div>
+    <div class="fact"><b>5</b><span>always-on AI agents running my products</span></div>
     <div class="fact"><b>MSc</b><span>Computer Engineering, BME, with honours</span></div>
   </div>
 </div></header>
@@ -217,7 +230,7 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;display:flex;justify-
     <div class="card">
       <div class="top"><img class="logo" src="logos/menuzok.png" alt="menuzok.hu logo"><div><h3>menuzok agent crew</h3><div class="kind">In production</div></div></div>
       <p>Scout finds new restaurants and adds them live. Scrapers read the menus. Reviewer checks that today's menu is right and re-runs the misses. Manual handles the odd ones.</p>
-      <div class="tags"><span class="tag ai">Claude</span><span class="tag ai">Haiku</span><span class="tag">Cloud Run</span><span class="tag">Browser agents</span></div>
+      <div class="tags"><span class="tag ai">Claude</span><span class="tag">Cloud Run</span><span class="tag">Browser agents</span></div>
     </div>
 
     <div class="card">
@@ -262,12 +275,32 @@ footer{padding:30px 0 50px;color:var(--dim);font-size:13px;display:flex;justify-
   <h2>Let's build something.</h2>
   <p class="quote">"Pressure? What pressure."</p>
   <div class="cta">
-    <a class="btn primary" href="mailto:radi.kristof@gmail.com">radi.kristof@gmail.com</a>
+    <button class="btn primary" data-mail>Email me</button>
     <a class="btn" href="https://www.linkedin.com/in/radi-kristof" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/radikris" target="_blank" rel="noopener"><img src="logos/github.svg" alt="">GitHub</a>
   </div>
-  <footer><span>Kristóf Rádi · Budapest</span><span class="mono">built with Claude, in one page of HTML</span></footer>
+  <footer><span>© 2026 Kristóf Rádi</span><span>Budapest, Hungary</span></footer>
 </div></section>
 
+<div class="modal" id="mailModal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <button class="x" aria-label="Close" data-close>×</button>
+    <h3 id="mt">Say hi</h3>
+    <p>Drop me a line, I read everything.</p>
+    <div class="mail mono" id="mailAddr"></div>
+    <div class="cta"><button class="btn primary" id="copyMail">Copy</button><a class="btn" id="openMail" href="#">Open mail app</a></div>
+  </div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('mailModal'),a=document.getElementById('mailAddr'),o=document.getElementById('openMail'),c=document.getElementById('copyMail');
+  function addr(){return ['fotsirk','.idar'].map(function(x){return x.split('').reverse().join('')}).reverse().join('').replace(/^(.*)$/,'$1')+String.fromCharCode(64)+['gmail','com'].join('.');}
+  function open(){var e=addr();a.textContent=e;o.href='mai'+'lto:'+e;c.textContent='Copy';m.classList.add('open');}
+  document.querySelectorAll('[data-mail]').forEach(function(b){b.addEventListener('click',open)});
+  m.addEventListener('click',function(ev){if(ev.target===m||ev.target.hasAttribute('data-close'))m.classList.remove('open')});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')m.classList.remove('open')});
+  c.addEventListener('click',function(){navigator.clipboard.writeText(addr()).then(function(){c.textContent='Copied ✓'})});
+})();
+</script>
 </body>
 </html>
